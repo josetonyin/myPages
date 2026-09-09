@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athmana</title>
+  <meta
+    name="description"
+    content="Athmana is Jose's iOS Bible reading app with chapter-by-chapter reading, verse bookmarks, highlights, notes, timed prayers, and Prayer Connect community rooms."
+  >
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: #ffffff;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin: 0 0 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    .top-nav a {
+      display: inline-block;
+      padding: 10px 14px;
+      border: 1px solid #dcdcdc;
+      border-radius: 999px;
+      color: #000000;
+      text-decoration: none;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .top-nav a.primary {
+      background: #000000;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    .version-banner {
+      margin: 0 0 20px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f5f5f5;
+      border: 1px solid #e5e5e5;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #333333;
+    }
+
+    .version-banner a {
+      color: #000000;
+      font-weight: 600;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin: 0 0 32px;
+      padding: 24px;
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      font-family: Arial, sans-serif;
+    }
+
+    .app-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      object-fit: cover;
+      flex: 0 0 auto;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .app-meta h1,
+    .app-meta p {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .app-meta h1 {
+      font-size: 32px;
+      color: #000000;
+      margin-bottom: 8px;
+    }
+
+    .app-meta p {
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 620px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0 0;
+    }
+
+    .detail-card {
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    .detail-card strong,
+    .detail-card span {
+      display: block;
+      font-family: Arial, sans-serif;
+    }
+
+    .detail-card strong {
+      font-size: 12px;
+      color: #000000;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-card span {
+      font-size: 14px;
+      color: #595959;
+      line-height: 1.5;
+    }
+
+    .preview-gif-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 24px;
+    }
+
+    .preview-gif-wrap img {
+      width: 260px;
+      border-radius: 32px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .app-sections {
+      display: grid;
+      gap: 18px;
+      margin: 0 0 36px;
+      font-family: Arial, sans-serif;
+    }
+
+    .app-panel {
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      padding: 22px;
+      background: #ffffff;
+    }
+
+    .app-panel h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.2;
+      color: #000000;
+    }
+
+    .app-panel p {
+      margin: 0;
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .feature-card {
+      border: 1px solid #e9e9e9;
+      border-radius: 14px;
+      padding: 16px;
+      background: #fafafa;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      line-height: 1.3;
+      color: #000000;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+    }
+
+    .bullet-list {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .bullet-list li {
+      margin-bottom: 6px;
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .shot-card {
+      border: 1px solid #e9e9e9;
+      border-radius: 16px;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      background: #f0f0f0;
+    }
+
+    .shot-card h3 {
+      margin: 12px 0 6px;
+      font-size: 15px;
+      line-height: 1.35;
+      color: #000000;
+    }
+
+    .shot-card p {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .link-panel {
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      padding: 22px;
+      background: #fafafa;
+      font-family: Arial, sans-serif;
+    }
+
+    .link-panel h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: #000000;
+    }
+
+    .link-panel p {
+      margin: 0;
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .link-panel a {
+      color: #3030f1;
+    }
+
+    [data-custom-class='body'], [data-custom-class='body'] * {
+      background: transparent !important;
+    }
+
+    [data-custom-class='title'], [data-custom-class='title'] * {
+      font-family: Arial !important;
+      font-size: 26px !important;
+      color: #000000 !important;
+    }
+
+    [data-custom-class='subtitle'], [data-custom-class='subtitle'] * {
+      font-family: Arial !important;
+      color: #595959 !important;
+      font-size: 14px !important;
+    }
+
+    [data-custom-class='heading_1'], [data-custom-class='heading_1'] * {
+      font-family: Arial !important;
+      font-size: 19px !important;
+      color: #000000 !important;
+    }
+
+    [data-custom-class='heading_2'], [data-custom-class='heading_2'] * {
+      font-family: Arial !important;
+      font-size: 17px !important;
+      color: #000000 !important;
+    }
+
+    [data-custom-class='body_text'], [data-custom-class='body_text'] * {
+      color: #595959 !important;
+      font-size: 14px !important;
+      font-family: Arial !important;
+    }
+
+    [data-custom-class='link'], [data-custom-class='link'] * {
+      color: #3030f1 !important;
+      font-size: 14px !important;
+      font-family: Arial !important;
+      word-break: break-word !important;
+    }
+
+    ul {
+      list-style-type: square;
+      margin: 10px 0 18px 22px;
+      padding: 0;
+    }
+
+    ol {
+      margin: 10px 0 18px 22px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+    }
+
+    th,
+    td {
+      border: 1px solid #000000;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .logo {
+      display: block;
+      margin: 0 auto 3.125rem;
+      width: 11.125rem;
+      height: 2.375rem;
+      background:
+        url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNzgiIGhlaWdodD0iMzgiIHZpZXdCb3g9IjAgMCAxNzggMzgiPgogICAgPGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgICAgICA8cGF0aCBmaWxsPSIjRDFEMUQxIiBkPSJNNC4yODMgMjQuMTA3Yy0uNzA1IDAtMS4yNTgtLjI1Ni0xLjY2LS43NjhoLS4wODVjLjA1Ny41MDIuMDg2Ljc5Mi4wODYuODd2Mi40MzRILjk4NXYtOC42NDhoMS4zMzJsLjIzMS43NzloLjA3NmMuMzgzLS41OTQuOTUtLjg5MiAxLjcwMi0uODkyLjcxIDAgMS4yNjQuMjc0IDEuNjY1LjgyMi40MDEuNTQ4LjYwMiAxLjMwOS42MDIgMi4yODMgMCAuNjQtLjA5NCAxLjE5OC0uMjgyIDEuNjctLjE4OC40NzMtLjQ1Ni44MzMtLjgwMyAxLjA4LS4zNDcuMjQ3LS43NTYuMzctMS4yMjUuMzd6Ii8+CiAgICAgICAgPHBhdGggZmlsbD0iI0QyRDJEMiIgZD0iTTEyMS41NDQgMTQuNTZ2LTEuNzI4aDguMjcydjEuNzI4aC0zLjAyNFYyNGgtMi4yNHYtOS40NGgtMy4wMDh6Ii8+CiAgICA8L2c+Cjwvc3ZnPg==")
+        center no-repeat;
+      background-size: contain;
+    }
+
+    .spacer {
+      height: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="top-nav" aria-label="Page links">
+      <a href="index.html">Version 2.0</a>
+      <a class="primary" href="v1.html">Version 1.12</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+
+    <p class="version-banner">
+      You're viewing version 1.12 (archived). See what's new in
+      <a href="index.html">version 2.0</a>.
+    </p>
+
+    <section class="app-header" aria-label="App overview">
+      <img class="app-icon" src="app-icon.png" alt="Athmana app icon">
+      <div class="app-meta">
+        <h1>Athmana</h1>
+        <p>
+          Athmana is an iOS Bible reading, notes, and prayer app by Jose. It
+          supports English, Malayalam, and Spanish content, chapter-by-chapter
+          Bible reading with a Continue Reading tracker, verse bookmarks,
+          highlights, BibleGateway integration, reflections, and a guided prayer
+          section with timed bead-by-bead prayers, Live Activity on the lock
+          screen and Dynamic Island, and Prayer Connect community rooms.
+        </p>
+        <div class="detail-grid">
+          <div class="detail-card">
+            <strong>Platform</strong>
+            <span>iPhone and iPad</span>
+          </div>
+          <div class="detail-card">
+            <strong>Languages</strong>
+            <span>English, Malayalam, Spanish</span>
+          </div>
+          <div class="detail-card">
+            <strong>Core Features</strong>
+            <span>Chapter reading, verse bookmarks, highlights, notes, timed prayers, community rooms</span>
+          </div>
+          <div class="detail-card">
+            <strong>Developer</strong>
+            <span>Jose</span>
+          </div>
+          <div class="detail-card">
+            <strong>Support</strong>
+            <span>josetonyin@icloud.com</span>
+          </div>
+          <div class="detail-card">
+            <strong>Privacy URL</strong>
+            <span>This page can be used for App Store submission</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="preview-gif-wrap">
+      <img src="images/athmana-preview-v1.gif" alt="Athmana version 1.12 app preview cycling through Home, Bible, Read, Notes, and Community screens">
+    </div>
+
+    <section class="app-sections" aria-label="App details">
+      <div class="app-panel">
+        <h2>About The App</h2>
+        <p>
+          Athmana is a Bible reading, reflection, and prayer app designed around
+          a clean, distraction-light experience. Version 1.12 introduces a
+          dedicated Read tab — a full chapter-by-chapter Bible reading experience
+          with a Continue Reading progress tracker, Old and New Testament
+          browsing, numbered verse display, verse bookmarks, inline highlighting,
+          Save to Note, Open on BibleGateway, and Search in Google — all from a
+          single tap on any verse. First launch downloads Bible translations
+          (ICB and Malayalam) during a guided setup flow. The app also supports
+          three languages (English, Malayalam, Spanish), seasonal prayer
+          awareness, timed bead-by-bead prayer playback with Live Activity on
+          the lock screen and Dynamic Island, and Prayer Connect community rooms.
+        </p>
+        <ul class="bullet-list">
+          <li>Dedicated Read tab with chapter-by-chapter Bible reading across all 66 books</li>
+          <li>Continue Reading card that tracks your current book, chapter, and percentage progress</li>
+          <li>Old Testament and New Testament toggle for fast book browsing</li>
+          <li>Per-verse context menu: Bookmark, Highlight, Save to Note, Open on BibleGateway, Search in Google</li>
+          <li>Bible Version selection (ICB) and Bible Downloads with guided first-run setup</li>
+          <li>Three-language interface: English, Malayalam, and Spanish</li>
+          <li>Scripture Search tab for single verse or verse-range lookup with chapter and verse controls</li>
+          <li>Save-to-Notes flow for collecting verses into named reflections</li>
+          <li>Notes area with text and drawing modes plus export/share tools</li>
+          <li>Prayer Connect — create or join shared prayer rooms with family and friends via a room code</li>
+          <li>Group Prayer Board showing each member's prayer count and room total in real time</li>
+          <li>Prayer requests tab with categories, urgency levels, and anonymous posting</li>
+          <li>Room reflections tab for sharing thoughts and scripture within your prayer group</li>
+          <li>Seasonal prayer awareness with Current Season banner and liturgically relevant prayer suggestions</li>
+          <li>Guided prayer section with Rosary, Divine Mercy Chaplet, Way of the Cross, Novena, St. Michael, Memorare, and custom prayers</li>
+          <li>Bead-by-bead timed prayer playback with adjustable pace</li>
+          <li>Live Activity showing current prayer step on lock screen and Dynamic Island</li>
+          <li>Background audio keep-alive so prayer timer runs when the screen is off</li>
+          <li>iPhone and iPad layouts</li>
+        </ul>
+      </div>
+
+      <div class="app-panel">
+        <h2>Feature Highlights</h2>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Read Tab — Chapter Reading</h3>
+            <p>
+              A dedicated Read tab lets you browse all 66 books by Old or New
+              Testament, tap into any book, and read full chapters with numbered
+              verses in a clean, focused layout.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Continue Reading Tracker</h3>
+            <p>
+              The Read tab remembers your place and shows a Continue Reading
+              card with your current book, chapter, and percentage progress
+              through the book.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Verse Actions</h3>
+            <p>
+              Tap any verse to get a context menu: Bookmark the verse, Highlight
+              it, Save to Note, Open on BibleGateway, or Search in Google — all
+              in one step.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Bible Version And Downloads</h3>
+            <p>
+              Choose your Bible translation (ICB included). On first launch a
+              guided setup screen downloads the selected translations before
+              entering the app.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Three-Language Interface</h3>
+            <p>
+              The app supports English, Malayalam, and Spanish, with localized
+              labels, placeholders, prayers, and reading output in each language.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Scripture Search</h3>
+            <p>
+              The Bible tab lets you search by book name, set chapter and verse
+              controls, toggle Verse Range mode, and save directly to a
+              reflection — with confirmation feedback on save.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Reflections Workspace</h3>
+            <p>
+              Saved notes include verse cards, editable thought sections, rich
+              text formatting tools (Bold, Italic, Heading, Bullet, Quote,
+              Divider, Checkbox), drawing support, and management actions.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Prayer Connect — Community Rooms</h3>
+            <p>
+              Create or join prayer rooms with a short code and pray together
+              with family and friends in real time. Manage multiple rooms and
+              see your Creator or Member role at a glance.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Group Prayer Board</h3>
+            <p>
+              Each room member's prayer count is tracked and displayed on a
+              shared board, with a running total for the whole group broken
+              down by prayer type.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Prayer Requests And Reflections</h3>
+            <p>
+              Room members can post prayer requests with categories and urgency
+              levels, pledge to pray for others, and share scripture reflections
+              inside the room.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Seasonal Prayer Awareness</h3>
+            <p>
+              A Current Season banner surfaces liturgically relevant prayers
+              like the Resurrection season at the top of the Home screen and
+              Prayers section.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Timed Prayer Playback</h3>
+            <p>
+              Bead-by-bead guided playback for the Rosary, Divine Mercy
+              Chaplet, Way of the Cross, Novena, St. Michael, Memorare, and
+              custom prayers, with adjustable timer settings.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Live Activity Widget</h3>
+            <p>
+              A Prayer Widget extension shows the current prayer step on the
+              lock screen and in the Dynamic Island, updating in real time as
+              each bead advances.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Cross-Device Experience</h3>
+            <p>
+              The UI adapts across iPhone and iPad layouts while preserving the
+              same reading, notes, and prayer workflow on every screen size.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="app-panel">
+        <h2>App Screens</h2>
+        <p>
+          Screenshots showing the main Athmana experience across iPhone and
+          iPad, including the new Read tab introduced in version 1.12.
+        </p>
+        <div class="shots-grid">
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.28.24.png"
+              alt="Athmana home screen on iPhone showing five tabs: Home, Bible, Read, Notes, Community"
+            >
+            <h3>Home Screen</h3>
+            <p>
+              Version 1.12 adds a Read tab to the navigation. The home screen
+              shows the Current Season banner, Today's Prayers quick grid,
+              and shortcuts to Bible Version and Bible Downloads.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.29.33.png"
+              alt="Athmana Read Scripture tab on iPhone showing Continue Reading card for Genesis Chapter 2 and Old Testament book grid"
+            >
+            <h3>Read Scripture — Old Testament</h3>
+            <p>
+              The Read tab opens with a Continue Reading card showing your
+              current book, chapter, and progress percentage, then a full
+              grid of Old Testament books to browse.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.29.51.png"
+              alt="Athmana Read Scripture tab on iPhone showing New Testament book grid with Matthew, Mark, Luke, John"
+            >
+            <h3>Read Scripture — New Testament</h3>
+            <p>
+              Toggle to New Testament and browse all books with their chapter
+              counts. Each book tile opens directly into chapter reading.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.41.18.png"
+              alt="Athmana reading Genesis 2 on iPhone with verse context menu showing Bookmark, Highlight, Save to Note, Open on BibleGateway, Search in Google"
+            >
+            <h3>Reading View — Verse Actions</h3>
+            <p>
+              Tap any verse while reading to reveal a context menu: Bookmark,
+              Highlight, Save to Note, Open on BibleGateway, or Search in
+              Google.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.28.48.png"
+              alt="Athmana Bible tab Scripture Search on iPhone with English and Malayalam toggle and book search field"
+            >
+            <h3>Scripture Search</h3>
+            <p>
+              The Bible tab lets you pick a language, search by book name, set
+              chapter and verse controls, and save a verse directly to a
+              reflection.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.29.59.png"
+              alt="Athmana My Reflections list on iPhone showing Reflection Journal and Day1 entry"
+            >
+            <h3>Reflections List</h3>
+            <p>
+              Notes are organized as named reflections with verse counts and
+              creation dates, searchable from the top of the list.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.40.38.png"
+              alt="Athmana reflection detail on iPhone showing Day2 with saved Exodus 1:1 and Genesis 1:1 verses and rich text notes editor"
+            >
+            <h3>Reflection Detail</h3>
+            <p>
+              Saved verses appear inside each reflection. Below them a rich
+              text editor with Bold, Italic, Heading, Bullet, Quote, and more
+              lets you write personal thoughts in English or Malayalam.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.30.08.png"
+              alt="Athmana Prayer Connect on iPhone showing My Rooms list with My Team room and Create Prayer Room and Join a Room buttons"
+            >
+            <h3>Prayer Connect — My Rooms</h3>
+            <p>
+              The Community tab lists all your prayer rooms with their room
+              codes and member counts. Create a new room or join one with a
+              short code.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.30.28.png"
+              alt="Athmana Prayer Room on iPhone showing My Prayers list with Rosary, Our Father, Hail Mary, Divine Mercy, Way of Cross, Novena, St. Michael, Memorare and Group Prayer Board"
+            >
+            <h3>Prayer Room — My Prayers</h3>
+            <p>
+              Inside a room the Prayers tab lists all prayers with tap-to-log
+              counters. The Group Prayer Board below tracks each member's total
+              and the room-wide count.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.42.51.png"
+              alt="Athmana setup screen on iPad showing Setting Up Athmana with ICB and Malayalam Bible translation downloads and Get Started button"
+            >
+            <h3>iPad — First Launch Setup</h3>
+            <p>
+              On first launch a setup screen downloads Bible translations
+              (ICB and Malayalam) before entering the app, with a Get Started
+              button once both are ready.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.43.13.png"
+              alt="Athmana home screen on iPad with Home, Bible, Read, Notes, Community top tab bar and Bible Version and Downloads options"
+            >
+            <h3>iPad — Home Screen</h3>
+            <p>
+              The iPad home screen uses a top tab bar with all five tabs. Quick
+              links for Bible Version and Bible Downloads sit below the Today's
+              Prayers grid.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.44.07.png"
+              alt="Athmana Read Scripture tab on iPad showing Old Testament book grid with Genesis, Exodus, Leviticus and more"
+            >
+            <h3>iPad — Read Scripture</h3>
+            <p>
+              The Read tab on iPad shows the same book grid in a wider two-column
+              layout, with the Continue Reading card at the top.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.45.07.png"
+              alt="Athmana reading Genesis 1 on iPad with full numbered verse text"
+            >
+            <h3>iPad — Chapter Reading</h3>
+            <p>
+              Chapter reading on iPad renders the full verse text in a wide,
+              comfortable layout with chapter navigation arrows and toolbar
+              icons for bookmarks and language.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.45.42.png"
+              alt="Athmana reading Deuteronomy 12 on iPad with verse context menu showing Bookmark, Highlight, Save to Note, Open on BibleGateway, Search in Google"
+            >
+            <h3>iPad — Verse Context Menu</h3>
+            <p>
+              The same verse actions are available on iPad — Bookmark, Highlight,
+              Save to Note, Open on BibleGateway, and Search in Google — from any
+              chapter view.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.43.24.png"
+              alt="Athmana Scripture Search on iPad showing Numbers 1:1 with chapter and verse controls and Save to Notes button"
+            >
+            <h3>iPad — Scripture Search</h3>
+            <p>
+              The Bible tab on iPad shows the full Scripture Search with language
+              toggle, chapter and verse controls, Verse Range mode, and a Save
+              to Notes button.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.45.53.png"
+              alt="Athmana Prayer Connect on iPad showing My Rooms list with Test and My Personal rooms"
+            >
+            <h3>iPad — Prayer Connect</h3>
+            <p>
+              The Community tab on iPad lists all your prayer rooms. Multiple
+              rooms are shown with their codes and member counts before the
+              Create and Join buttons.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.46.05.png"
+              alt="Athmana Prayer Room on iPad showing My Prayers list with counters and Group Prayer Board showing total group prayers"
+            >
+            <h3>iPad — Prayer Room</h3>
+            <p>
+              The room Prayers tab on iPad shows all prayers with log counters,
+              a Group Prayer Board with member breakdown, and the room's running
+              total.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 10.37.21.png"
+              alt="Athmana Read Scripture tab on iPad showing Continue Reading card for Deuteronomy Chapter 11 at 32 percent with Old Testament book grid"
+            >
+            <h3>iPad — Continue Reading</h3>
+            <p>
+              The Continue Reading card on iPad tracks your position across
+              sessions — here showing Deuteronomy at 32%, ready to pick up
+              exactly where you left off.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="app-panel">
+        <h2>Support Details</h2>
+        <div class="detail-grid">
+          <div class="detail-card">
+            <strong>App Name</strong>
+            <span>Athmana</span>
+          </div>
+          <div class="detail-card">
+            <strong>Category</strong>
+            <span>Books and Reference</span>
+          </div>
+          <div class="detail-card">
+            <strong>Use Case</strong>
+            <span>Chapter-by-chapter Bible reading, verse bookmarks, highlights, reflections, personal notes, community prayer</span>
+          </div>
+          <div class="detail-card">
+            <strong>Version</strong>
+            <span>1.12</span>
+          </div>
+          <div class="detail-card">
+            <strong>Reading Modes</strong>
+            <span>Chapter-by-chapter reading, single verse and verse range lookup</span>
+          </div>
+          <div class="detail-card">
+            <strong>Verse Actions</strong>
+            <span>Bookmark, Highlight, Save to Note, Open on BibleGateway, Search in Google</span>
+          </div>
+          <div class="detail-card">
+            <strong>Bible Translations</strong>
+            <span>ICB (English), Malayalam — downloaded on first launch</span>
+          </div>
+          <div class="detail-card">
+            <strong>Notes Tools</strong>
+            <span>Rich text (Bold, Italic, Heading, Bullet, Quote, Divider, Checkbox), drawing, export, sharing</span>
+          </div>
+          <div class="detail-card">
+            <strong>Prayers</strong>
+            <span>Rosary, Divine Mercy Chaplet, Way of the Cross, Novena, St. Michael, Memorare, custom prayers</span>
+          </div>
+          <div class="detail-card">
+            <strong>Community</strong>
+            <span>Prayer Connect rooms, group prayer board, prayer requests, reflections</span>
+          </div>
+          <div class="detail-card">
+            <strong>Widget</strong>
+            <span>Live Activity on lock screen and Dynamic Island</span>
+          </div>
+          <div class="detail-card">
+            <strong>Contact</strong>
+            <span>josetonyin@icloud.com</span>
+          </div>
+        </div>
+      </div>
+      <div class="link-panel">
+        <h2>Privacy Policy</h2>
+        <p>
+          The full privacy policy now lives on its own page. You can open it
+          from the top navigation or go directly to
+          <a href="privacy.html">privacy.html</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

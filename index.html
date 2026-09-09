@@ -6,7 +6,7 @@
   <title>Athmana</title>
   <meta
     name="description"
-    content="Athmana is Jose's iOS Bible reading app with chapter-by-chapter reading, verse bookmarks, highlights, notes, timed prayers, and Prayer Connect community rooms."
+    content="Athmana is Jose's iOS Bible reading app with chapter-by-chapter reading, verse bookmarks, highlights, notes, guided multi-day consecrations, Light and Dark themes, and Prayer Connect community rooms."
   >
   <style>
     body {
@@ -43,6 +43,22 @@
       background: #000000;
       color: #ffffff;
       border-color: #000000;
+    }
+
+    .version-banner {
+      margin: 0 0 20px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f5f5f5;
+      border: 1px solid #e5e5e5;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #333333;
+    }
+
+    .version-banner a {
+      color: #000000;
+      font-weight: 600;
     }
 
     .app-header {
@@ -350,7 +366,8 @@
 <body>
   <main class="container">
     <nav class="top-nav" aria-label="Page links">
-      <a class="primary" href="index.html">App</a>
+      <a class="primary" href="index.html">Version 2.0</a>
+      <a href="v1.html">Version 1.12</a>
       <a href="privacy.html">Privacy Policy</a>
     </nav>
 
@@ -365,6 +382,10 @@
           highlights, BibleGateway integration, reflections, and a guided prayer
           section with timed bead-by-bead prayers, Live Activity on the lock
           screen and Dynamic Island, and Prayer Connect community rooms.
+          Version 2.0 adds a redesigned Home screen with a Daily Flame prayer
+          streak, Verse of the Day, and Prayer of the Day, guided multi-day
+          consecrations with progress tracking, a Bible Reading Plan, Light and
+          Dark themes, and a sidebar navigation layout on iPad.
         </p>
         <div class="detail-grid">
           <div class="detail-card">
@@ -396,7 +417,7 @@
     </section>
 
     <div class="preview-gif-wrap">
-      <img src="images/athmana-preview.gif" alt="Athmana app preview cycling through Home, Bible, Read, Notes, and Community screens">
+      <img src="images/athmana-preview.gif?v=2" alt="Athmana version 2.0 app preview starting on Home and cycling through the Confession Guide, Bible, Read, Rosary, and Prayer Room screens">
     </div>
 
     <section class="app-sections" aria-label="App details">
@@ -404,43 +425,111 @@
         <h2>About The App</h2>
         <p>
           Athmana is a Bible reading, reflection, and prayer app designed around
-          a clean, distraction-light experience. Version 1.12 introduces a
-          dedicated Read tab — a full chapter-by-chapter Bible reading experience
-          with a Continue Reading progress tracker, Old and New Testament
-          browsing, numbered verse display, verse bookmarks, inline highlighting,
-          Save to Note, Open on BibleGateway, and Search in Google — all from a
-          single tap on any verse. First launch downloads Bible translations
-          (ICB and Malayalam) during a guided setup flow. The app also supports
-          three languages (English, Malayalam, Spanish), seasonal prayer
-          awareness, timed bead-by-bead prayer playback with Live Activity on
-          the lock screen and Dynamic Island, and Prayer Connect community rooms.
+          a clean, distraction-light experience. Version 2.0 redesigns the Home
+          screen around a Daily Flame prayer streak, a Verse of the Day, quick
+          access to your top prayers, and an at-a-glance card for any
+          in-progress guided consecration. It adds a private Confession Guide —
+          a PIN-protected, on-device Examination of Conscience organized by the
+          Ten Commandments and Capital Sins, with a step-by-step "In the
+          Confessional" walkthrough and last-confession date tracking — plus a
+          365-day Bible in a Year reading plan and a Today's Readings screen
+          tied to the Syro-Malabar liturgical calendar with a Syriac/Latin
+          toggle. Rosary and chaplet playback now shows an animated bead-by-bead
+          progress ring alongside Live Activity on the lock screen. It also
+          carries forward the dedicated Read tab — a full chapter-by-chapter
+          Bible reading experience with a Continue Reading progress tracker,
+          Old and New Testament browsing, numbered verse display, verse
+          bookmarks, inline highlighting, Save to Note, Open on BibleGateway,
+          and Search in Google — all from a single tap on any verse. First
+          launch downloads Bible translations during a guided setup flow. The
+          app also supports English, Malayalam, and Spanish, guided multi-day
+          consecrations with progress tracking, and Prayer Connect community
+          rooms joined by a short room code.
         </p>
         <ul class="bullet-list">
-          <li>Dedicated Read tab with chapter-by-chapter Bible reading across all 66 books</li>
+          <li>Daily Flame prayer streak tracker and Verse of the Day on the redesigned Home screen</li>
+          <li>Confession Guide — PIN-protected, on-device Examination of Conscience by Commandment and Capital Sins, with per-item notes</li>
+          <li>"In the Confessional" walkthrough (Before, Opening, Contrition, After) that tracks only your last confession date, never your answers</li>
+          <li>Bible in a Year reading plan with themed sections and daily First Reading, Second Reading, and Psalm/Proverb</li>
+          <li>Today's Readings tied to the Syro-Malabar liturgical calendar, with a Syriac/Latin calendar toggle</li>
+          <li>Animated bead-by-bead Rosary and chaplet player with mystery narration and a progress ring</li>
+          <li>Live Activity showing the current prayer and bead on the lock screen and Dynamic Island</li>
+          <li>Guided multi-day consecrations (33 Day Consecration to St. Joseph, Immaculate Heart Consecration) with an in-progress tracker on Home</li>
+          <li>Favorite Verses collection inside My Reflections</li>
+          <li>Bible Quick Jump with fuzzy-match correction (e.g. "1 john 10 10" resolves to John 1:10)</li>
+          <li>Dedicated Read tab with chapter-by-chapter Bible reading across all 66 books, plus the Reading Plan tab</li>
           <li>Continue Reading card that tracks your current book, chapter, and percentage progress</li>
-          <li>Old Testament and New Testament toggle for fast book browsing</li>
-          <li>Per-verse context menu: Bookmark, Highlight, Save to Note, Open on BibleGateway, Search in Google</li>
-          <li>Bible Version selection (ICB) and Bible Downloads with guided first-run setup</li>
-          <li>Three-language interface: English, Malayalam, and Spanish</li>
-          <li>Scripture Search tab for single verse or verse-range lookup with chapter and verse controls</li>
+          <li>Old Testament and New Testament toggle for fast book browsing, with per-book introductions and a chapter grid</li>
+          <li>Per-verse context menu: Bookmark, Highlight, Save to Note, Share to Room, Open on BibleGateway, Search in Google</li>
+          <li>Bible Version selection and Bible Downloads with guided first-run setup</li>
+          <li>Language options for the Bible: English only, English + Malayalam, or English + Spanish</li>
           <li>Save-to-Notes flow for collecting verses into named reflections</li>
-          <li>Notes area with text and drawing modes plus export/share tools</li>
-          <li>Prayer Connect — create or join shared prayer rooms with family and friends via a room code</li>
-          <li>Group Prayer Board showing each member's prayer count and room total in real time</li>
-          <li>Prayer requests tab with categories, urgency levels, and anonymous posting</li>
-          <li>Room reflections tab for sharing thoughts and scripture within your prayer group</li>
-          <li>Seasonal prayer awareness with Current Season banner and liturgically relevant prayer suggestions</li>
-          <li>Guided prayer section with Rosary, Divine Mercy Chaplet, Way of the Cross, Novena, St. Michael, Memorare, and custom prayers</li>
-          <li>Bead-by-bead timed prayer playback with adjustable pace</li>
-          <li>Live Activity showing current prayer step on lock screen and Dynamic Island</li>
-          <li>Background audio keep-alive so prayer timer runs when the screen is off</li>
-          <li>iPhone and iPad layouts</li>
+          <li>Prayer Connect — create or join shared prayer rooms with a 6-character room code</li>
+          <li>Add Custom prayers to a room's My Prayers list, with a Group Prayer Board tracking each member's count</li>
+          <li>Today's Prayers quick-tap counters on Home for logging a prayer in one tap</li>
+          <li>Background audio keep-alive so prayer timers run when the screen is off</li>
+          <li>Light and Dark themes throughout the app</li>
         </ul>
       </div>
 
       <div class="app-panel">
         <h2>Feature Highlights</h2>
         <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Daily Flame Streak</h3>
+            <p>
+              A weekly streak tracker on the Home screen shows which days you
+              prayed, encouraging a daily habit with a simple flame indicator
+              for each day of the week.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Confession Guide</h3>
+            <p>
+              A PIN-protected, on-device Examination of Conscience organized by
+              the Ten Commandments and Capital Sins, with per-item notes,
+              progress badges, and a spot for your own reflections.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>In The Confessional</h3>
+            <p>
+              A step-by-step walkthrough — Before, Opening, Contrition, After —
+              carries your marked items into the confessional and logs only
+              the date afterward, never what was on your list.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Bible In A Year</h3>
+            <p>
+              A 365-day reading plan grouped into named sections like "Royal
+              Kingdom," with a First Reading, Second Reading, and daily
+              Psalm or Proverb.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Today's Readings</h3>
+            <p>
+              Daily readings drawn from the Syro-Malabar liturgical calendar,
+              with a Syriac/Latin calendar toggle and Malayalam text.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Animated Rosary Player</h3>
+            <p>
+              Timed Rosary and chaplet playback now shows an animated
+              bead-by-bead progress ring with mystery narration, alongside
+              Live Activity on the lock screen and Dynamic Island.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Guided Consecrations</h3>
+            <p>
+              Multi-day devotionals like the 33 Day Consecration to St. Joseph
+              and the Immaculate Heart Consecration track your progress with an
+              in-progress card right on Home.
+            </p>
+          </article>
           <article class="feature-card">
             <h3>Read Tab — Chapter Reading</h3>
             <p>
@@ -557,221 +646,226 @@
       <div class="app-panel">
         <h2>App Screens</h2>
         <p>
-          Screenshots showing the main Athmana experience across iPhone and
-          iPad, including the new Read tab introduced in version 1.12.
+          Screenshots showing the redesigned Athmana experience in version 2.0,
+          including the Daily Flame streak, the new Confession Guide, the
+          Bible in a Year reading plan, Today's Readings from the
+          Syro-Malabar liturgical calendar, and the animated Rosary player.
         </p>
         <div class="shots-grid">
           <article class="shot-card">
             <img
-              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.28.24.png"
-              alt="Athmana home screen on iPhone showing five tabs: Home, Bible, Read, Notes, Community"
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.25.22.png"
+              alt="Athmana redesigned home screen on iPhone showing Daily Flame weekly streak, Verse of the Day, and a Prayers section"
             >
             <h3>Home Screen</h3>
             <p>
-              Version 1.12 adds a Read tab to the navigation. The home screen
-              shows the Current Season banner, Today's Prayers quick grid,
-              and shortcuts to Bible Version and Bible Downloads.
+              Version 2.0 redesigns Home around a Daily Flame prayer streak,
+              a Verse of the Day, and a quick Prayers list with a See All
+              shortcut.
             </p>
           </article>
           <article class="shot-card">
             <img
-              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.29.33.png"
-              alt="Athmana Read Scripture tab on iPhone showing Continue Reading card for Genesis Chapter 2 and Old Testament book grid"
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.25.28.png"
+              alt="Athmana home screen continued on iPhone showing Confession Guide, Continue Reading, an in-progress 33 Day Consecration to St. Joseph card, Today's Prayers, and Settings"
             >
-            <h3>Read Scripture — Old Testament</h3>
+            <h3>Home Screen — Continued</h3>
             <p>
-              The Read tab opens with a Continue Reading card showing your
-              current book, chapter, and progress percentage, then a full
-              grid of Old Testament books to browse.
+              Scrolling down reveals the new Confession Guide, a Continue
+              Reading card, an in-progress consecration tracker, Today's
+              Prayers tap counters, and Settings.
             </p>
           </article>
           <article class="shot-card">
             <img
-              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.29.51.png"
-              alt="Athmana Read Scripture tab on iPhone showing New Testament book grid with Matthew, Mark, Luke, John"
+              src="images/2.0/Simulator Screenshot - iPhone 17 Pro Max - 2026-09-09 at 06.24.06.png"
+              alt="Athmana home screen on iPhone in Dark theme showing Daily Flame, Verse of the Day, and Prayers"
             >
-            <h3>Read Scripture — New Testament</h3>
+            <h3>Home Screen — Dark Theme</h3>
             <p>
-              Toggle to New Testament and browse all books with their chapter
-              counts. Each book tile opens directly into chapter reading.
+              The same Home layout in Dark theme — every screen adapts
+              consistently between Light and Dark.
             </p>
           </article>
           <article class="shot-card">
             <img
-              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.41.18.png"
-              alt="Athmana reading Genesis 2 on iPhone with verse context menu showing Bookmark, Highlight, Save to Note, Open on BibleGateway, Search in Google"
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.25.46.png"
+              alt="Athmana Confession Guide on iPhone showing a scripture verse, For a Good Confession steps, and an Examination of Conscience list by Commandment"
             >
-            <h3>Reading View — Verse Actions</h3>
+            <h3>Confession Guide</h3>
             <p>
-              Tap any verse while reading to reveal a context menu: Bookmark,
-              Highlight, Save to Note, Open on BibleGateway, or Search in
-              Google.
+              A new Confession Guide opens with steps for a good confession,
+              then an Examination of Conscience organized by each of the Ten
+              Commandments.
             </p>
           </article>
           <article class="shot-card">
             <img
-              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.28.48.png"
-              alt="Athmana Bible tab Scripture Search on iPhone with English and Malayalam toggle and book search field"
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.25.49.png"
+              alt="Athmana Examination of Conscience detail on iPhone showing Commandment 1 with a checklist of questions under Idol Worship"
             >
-            <h3>Scripture Search</h3>
+            <h3>Examination Of Conscience</h3>
             <p>
-              The Bible tab lets you pick a language, search by book name, set
-              chapter and verse controls, and save a verse directly to a
-              reflection.
+              Each commandment expands into specific, checkable questions —
+              here Commandment 1's questions on idol worship and superstition.
             </p>
           </article>
           <article class="shot-card">
             <img
-              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.29.59.png"
-              alt="Athmana My Reflections list on iPhone showing Reflection Journal and Day1 entry"
+              src="images/2.0/Simulator Screenshot - iPhone 17 Pro Max - 2026-09-09 at 06.03.16.png"
+              alt="Athmana Confession Guide on iPhone showing checked-off commandments, a Capital Sins section, My Own Notes, last confession date, and a Go to the Confessional button"
             >
-            <h3>Reflections List</h3>
+            <h3>Confession Guide — Progress</h3>
             <p>
-              Notes are organized as named reflections with verse counts and
-              creation dates, searchable from the top of the list.
+              Marked answers carry a checkmark or count badge; Capital Sins
+              and My Own Notes sit below, with your last confession date and
+              a Go to the Confessional button.
             </p>
           </article>
           <article class="shot-card">
             <img
-              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.40.38.png"
-              alt="Athmana reflection detail on iPhone showing Day2 with saved Exodus 1:1 and Genesis 1:1 verses and rich text notes editor"
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.26.03.png"
+              alt="Athmana In the Confessional screen on iPhone showing the Opening step with Bless me Father prayer text and marked examination items"
             >
-            <h3>Reflection Detail</h3>
+            <h3>In The Confessional</h3>
             <p>
-              Saved verses appear inside each reflection. Below them a rich
-              text editor with Bold, Italic, Heading, Bullet, Quote, and more
-              lets you write personal thoughts in English or Malayalam.
+              A guided Before / Opening / Contrition / After flow carries your
+              marked items into the confessional, then logs only the date —
+              never the list itself.
             </p>
           </article>
           <article class="shot-card">
             <img
-              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.30.08.png"
-              alt="Athmana Prayer Connect on iPhone showing My Rooms list with My Team room and Create Prayer Room and Join a Room buttons"
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.25.32.png"
+              alt="Athmana Bible tab on iPhone showing Quick Jump search and Select a book to begin placeholder"
             >
-            <h3>Prayer Connect — My Rooms</h3>
+            <h3>Bible Tab</h3>
             <p>
-              The Community tab lists all your prayer rooms with their room
-              codes and member counts. Create a new room or join one with a
-              short code.
+              The Bible tab opens with Quick Jump search (e.g. "John 3:16")
+              and a Browse shortcut, ready to jump straight to any passage.
             </p>
           </article>
           <article class="shot-card">
             <img
-              src="images/Simulator Screenshot - iPhone 17 Pro Max - 2026-05-05 at 09.30.28.png"
-              alt="Athmana Prayer Room on iPhone showing My Prayers list with Rosary, Our Father, Hail Mary, Divine Mercy, Way of Cross, Novena, St. Michael, Memorare and Group Prayer Board"
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.26.28.png"
+              alt="Athmana Read tab on iPhone showing Books and Reading Plan toggle, Continue Reading card for Genesis Chapter 1, and Old Testament book list"
+            >
+            <h3>Read Tab</h3>
+            <p>
+              The Read tab toggles between Books and a Reading Plan, with the
+              Continue Reading card and Old/New Testament book list front and
+              center.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.28.55.png"
+              alt="Athmana Bible in a Year reading plan on iPhone showing Day 120 of 365, the Royal Kingdom section, and Today's Reading with First Reading, Second Reading, and Psalm"
+            >
+            <h3>Bible In A Year</h3>
+            <p>
+              A 365-day reading plan groups days into named sections — Day 120
+              falls in "Royal Kingdom" — with a First Reading, Second Reading,
+              and a daily Psalm or Proverb.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/2.0/Simulator Screenshot - iPhone 17 Pro Max - 2026-09-09 at 06.04.42.png"
+              alt="Athmana Genesis book detail on iPhone showing an introduction and a grid of all 50 chapters"
+            >
+            <h3>Book Detail — Chapter Grid</h3>
+            <p>
+              Opening a book like Genesis shows its introduction and a full
+              grid of every chapter for fast navigation.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.28.23.png"
+              alt="Athmana verse actions menu on iPhone showing Bookmark Verse, Highlight, Save to Note, Share to Room, Open on BibleGateway, and Search in Google"
+            >
+            <h3>Verse Actions</h3>
+            <p>
+              Tap any verse to Bookmark, Highlight, Save to Note, Share to
+              Room, Open on BibleGateway, or Search in Google.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/2.0/Simulator Screenshot - iPhone 17 Pro Max - 2026-09-09 at 06.02.54.png"
+              alt="Athmana Today's Readings on iPhone in Malayalam showing a Syriac and Latin calendar toggle and Syro-Malabar liturgical readings for Sep 9, 2026"
+            >
+            <h3>Today's Readings</h3>
+            <p>
+              A liturgical calendar screen surfaces the day's readings from
+              the Syro-Malabar tradition, with a Syriac/Latin calendar toggle.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/2.0/Simulator Screenshot - iPhone 17 Pro Max - 2026-09-09 at 06.04.49.png"
+              alt="Athmana My Reflections on iPhone showing a Favorite Verses collection with 1 favorite, plus Day2 and Day1 notes"
+            >
+            <h3>My Reflections — Favorites</h3>
+            <p>
+              Reflections now surface a dedicated Favorite Verses collection
+              alongside your named notes.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.26.19.png"
+              alt="Athmana Holy Rosary detail on iPhone showing Joyful, Sorrowful, Glorious, and Luminous mystery tabs, a Start Timed Prayer button, and the Glorious Mysteries text"
+            >
+            <h3>Rosary — Mysteries</h3>
+            <p>
+              Each prayer's detail view lists its full text — here the
+              Glorious Mysteries — with a Start Timed Prayer button.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.36.06.png"
+              alt="Athmana timed Rosary playback on iPhone showing an animated bead progress ring, the First Mystery text, and play, rewind, and skip controls"
+            >
+            <h3>Animated Rosary Player</h3>
+            <p>
+              Timed playback now shows an animated bead-by-bead progress ring
+              alongside the mystery text and play/pause controls.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.35.32.png"
+              alt="Athmana Live Activity on iPhone lock screen showing Holy Rosary progress 5 of 78 beads on the Hail Mary"
+            >
+            <h3>Live Activity</h3>
+            <p>
+              A Live Activity on the lock screen tracks your place in the
+              Rosary bead by bead as you pray.
+            </p>
+          </article>
+          <article class="shot-card">
+            <img
+              src="images/2.0/Simulator Screenshot - iPhone 17 - 2026-09-09 at 06.26.52.png"
+              alt="Athmana Prayer Room on iPhone showing My Prayers list with Add Custom option and tap counters for Rosary, Our Father, Hail Mary, Divine Mercy, Way of Cross, Novena, St. Michael, and Memorare"
             >
             <h3>Prayer Room — My Prayers</h3>
             <p>
-              Inside a room the Prayers tab lists all prayers with tap-to-log
-              counters. The Group Prayer Board below tracks each member's total
-              and the room-wide count.
+              Inside a room, tap-to-log counters track each prayer, with an
+              Add Custom option to create your own.
             </p>
           </article>
           <article class="shot-card">
             <img
-              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.42.51.png"
-              alt="Athmana setup screen on iPad showing Setting Up Athmana with ICB and Malayalam Bible translation downloads and Get Started button"
+              src="images/2.0/Simulator Screenshot - iPhone 17 Pro Max - 2026-09-09 at 06.05.08.png"
+              alt="Athmana Community join room screen on iPhone with a name field and a 6-character room code field"
             >
-            <h3>iPad — First Launch Setup</h3>
+            <h3>Community — Join A Room</h3>
             <p>
-              On first launch a setup screen downloads Bible translations
-              (ICB and Malayalam) before entering the app, with a Get Started
-              button once both are ready.
-            </p>
-          </article>
-          <article class="shot-card">
-            <img
-              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.43.13.png"
-              alt="Athmana home screen on iPad with Home, Bible, Read, Notes, Community top tab bar and Bible Version and Downloads options"
-            >
-            <h3>iPad — Home Screen</h3>
-            <p>
-              The iPad home screen uses a top tab bar with all five tabs. Quick
-              links for Bible Version and Bible Downloads sit below the Today's
-              Prayers grid.
-            </p>
-          </article>
-          <article class="shot-card">
-            <img
-              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.44.07.png"
-              alt="Athmana Read Scripture tab on iPad showing Old Testament book grid with Genesis, Exodus, Leviticus and more"
-            >
-            <h3>iPad — Read Scripture</h3>
-            <p>
-              The Read tab on iPad shows the same book grid in a wider two-column
-              layout, with the Continue Reading card at the top.
-            </p>
-          </article>
-          <article class="shot-card">
-            <img
-              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.45.07.png"
-              alt="Athmana reading Genesis 1 on iPad with full numbered verse text"
-            >
-            <h3>iPad — Chapter Reading</h3>
-            <p>
-              Chapter reading on iPad renders the full verse text in a wide,
-              comfortable layout with chapter navigation arrows and toolbar
-              icons for bookmarks and language.
-            </p>
-          </article>
-          <article class="shot-card">
-            <img
-              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.45.42.png"
-              alt="Athmana reading Deuteronomy 12 on iPad with verse context menu showing Bookmark, Highlight, Save to Note, Open on BibleGateway, Search in Google"
-            >
-            <h3>iPad — Verse Context Menu</h3>
-            <p>
-              The same verse actions are available on iPad — Bookmark, Highlight,
-              Save to Note, Open on BibleGateway, and Search in Google — from any
-              chapter view.
-            </p>
-          </article>
-          <article class="shot-card">
-            <img
-              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.43.24.png"
-              alt="Athmana Scripture Search on iPad showing Numbers 1:1 with chapter and verse controls and Save to Notes button"
-            >
-            <h3>iPad — Scripture Search</h3>
-            <p>
-              The Bible tab on iPad shows the full Scripture Search with language
-              toggle, chapter and verse controls, Verse Range mode, and a Save
-              to Notes button.
-            </p>
-          </article>
-          <article class="shot-card">
-            <img
-              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.45.53.png"
-              alt="Athmana Prayer Connect on iPad showing My Rooms list with Test and My Personal rooms"
-            >
-            <h3>iPad — Prayer Connect</h3>
-            <p>
-              The Community tab on iPad lists all your prayer rooms. Multiple
-              rooms are shown with their codes and member counts before the
-              Create and Join buttons.
-            </p>
-          </article>
-          <article class="shot-card">
-            <img
-              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 09.46.05.png"
-              alt="Athmana Prayer Room on iPad showing My Prayers list with counters and Group Prayer Board showing total group prayers"
-            >
-            <h3>iPad — Prayer Room</h3>
-            <p>
-              The room Prayers tab on iPad shows all prayers with log counters,
-              a Group Prayer Board with member breakdown, and the room's running
-              total.
-            </p>
-          </article>
-          <article class="shot-card">
-            <img
-              src="images/Simulator Screenshot - iPad Air 13-inch (M3) - 2026-05-05 at 10.37.21.png"
-              alt="Athmana Read Scripture tab on iPad showing Continue Reading card for Deuteronomy Chapter 11 at 32 percent with Old Testament book grid"
-            >
-            <h3>iPad — Continue Reading</h3>
-            <p>
-              The Continue Reading card on iPad tracks your position across
-              sessions — here showing Deuteronomy at 32%, ready to pick up
-              exactly where you left off.
+              Joining a prayer room takes just a name and a 6-character room
+              code shared by whoever created it.
             </p>
           </article>
         </div>
@@ -794,7 +888,7 @@
           </div>
           <div class="detail-card">
             <strong>Version</strong>
-            <span>1.12</span>
+            <span>2.0</span>
           </div>
           <div class="detail-card">
             <strong>Reading Modes</strong>
