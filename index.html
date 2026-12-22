@@ -355,7 +355,29 @@
       height: 16px;
     }
 
+    .folio-intro {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .folio-link {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #000000;
+      color: #ffffff;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
     @media (max-width: 640px) {
+      .top-nav {
+        flex-wrap: wrap;
+      }
+
+      .folio-intro,
       .app-header {
         flex-direction: column;
         align-items: flex-start;
@@ -369,6 +391,7 @@
       <a class="primary" href="index.html">Version 2.0</a>
       <a href="v1.html">Version 1.12</a>
       <a href="privacy.html">Privacy Policy</a>
+      <a href="folio.html">New App: Folio</a>
     </nav>
 
     <section class="app-header" aria-label="App overview">
@@ -931,6 +954,40 @@
           from the top navigation or go directly to
           <a href="privacy.html">privacy.html</a>.
         </p>
+      </div>
+    </section>
+
+    <section class="app-sections" id="folio" aria-label="Folio, a new app by Jose">
+      <div class="app-panel">
+        <div class="folio-intro">
+          <img class="app-icon" src="images/folio/app-icon.png" alt="Folio app icon">
+          <div>
+            <h2>New App: Folio</h2>
+            <p>
+              Folio is a calm, paper-style planner for iPhone and iPad. It keeps
+              your day, your spending, your trips and your important documents in
+              one place, with no ads and no tracking.
+            </p>
+            <a class="folio-link" href="folio.html">See Folio</a>
+          </div>
+        </div>
+        <div class="shots-grid">
+          <article class="shot-card">
+            <img src="images/folio/01-today.webp" width="720" height="1565" loading="lazy" alt="Folio Today page on iPhone showing tasks with times and projects, and habits with streaks">
+            <h3>Today</h3>
+            <p>Tasks, habits, calendar events and notes for the day on one page.</p>
+          </article>
+          <article class="shot-card">
+            <img src="images/folio/03-expenses.webp" width="720" height="1565" loading="lazy" alt="Folio Expenses on iPhone showing a monthly total split by category, with expenses listed by day">
+            <h3>Expenses</h3>
+            <p>Each month by category, with receipts read on your device.</p>
+          </article>
+          <article class="shot-card">
+            <img src="images/folio/04-vault.webp" width="720" height="1565" loading="lazy" alt="Folio Vault on iPhone listing a bank account, cards, warranties and car insurance">
+            <h3>Vault</h3>
+            <p>Cards, IDs, insurance and warranties, encrypted and opened with Face ID.</p>
+          </article>
+        </div>
       </div>
     </section>
   </main>

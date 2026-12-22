@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio Planner &amp; Vault</title>
+  <meta
+    name="description"
+    content="Folio is Jose's paper-style planner for iPhone and iPad, with tasks, habits, notes, receipt scanning, trips and an encrypted Vault. No ads and no tracking."
+  >
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: #ffffff;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin: 0 0 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    .top-nav a {
+      display: inline-block;
+      padding: 10px 14px;
+      border: 1px solid #dcdcdc;
+      border-radius: 999px;
+      color: #000000;
+      text-decoration: none;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .top-nav a.primary {
+      background: #000000;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    .version-banner {
+      margin: 0 0 20px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f5f5f5;
+      border: 1px solid #e5e5e5;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #333333;
+    }
+
+    .version-banner a {
+      color: #000000;
+      font-weight: 600;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin: 0 0 32px;
+      padding: 24px;
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      font-family: Arial, sans-serif;
+    }
+
+    .app-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      object-fit: cover;
+      flex: 0 0 auto;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .app-meta h1,
+    .app-meta p {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .app-meta h1 {
+      font-size: 32px;
+      color: #000000;
+      margin-bottom: 8px;
+    }
+
+    .app-meta p {
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 620px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0 0;
+    }
+
+    .detail-card {
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    .detail-card strong,
+    .detail-card span {
+      display: block;
+      font-family: Arial, sans-serif;
+    }
+
+    .detail-card strong {
+      font-size: 12px;
+      color: #000000;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-card span {
+      font-size: 14px;
+      color: #595959;
+      line-height: 1.5;
+    }
+
+    .preview-gif-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 24px;
+    }
+
+    .preview-gif-wrap img {
+      width: 260px;
+      border-radius: 32px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .app-sections {
+      display: grid;
+      gap: 18px;
+      margin: 0 0 36px;
+      font-family: Arial, sans-serif;
+    }
+
+    .app-panel {
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      padding: 22px;
+      background: #ffffff;
+    }
+
+    .app-panel h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.2;
+      color: #000000;
+    }
+
+    .app-panel p {
+      margin: 0;
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .feature-card {
+      border: 1px solid #e9e9e9;
+      border-radius: 14px;
+      padding: 16px;
+      background: #fafafa;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      line-height: 1.3;
+      color: #000000;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+    }
+
+    .bullet-list {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .bullet-list li {
+      margin-bottom: 6px;
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .shot-card {
+      border: 1px solid #e9e9e9;
+      border-radius: 16px;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      background: #f0f0f0;
+    }
+
+    .shot-card h3 {
+      margin: 12px 0 6px;
+      font-size: 15px;
+      line-height: 1.35;
+      color: #000000;
+    }
+
+    .shot-card p {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .link-panel {
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      padding: 22px;
+      background: #fafafa;
+      font-family: Arial, sans-serif;
+    }
+
+    .link-panel h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: #000000;
+    }
+
+    .link-panel p {
+      margin: 0;
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .link-panel a {
+      color: #3030f1;
+    }
+
+    @media (max-width: 640px) {
+      .top-nav {
+        flex-wrap: wrap;
+      }
+
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="top-nav" aria-label="Page links">
+      <a class="primary" href="folio.html">Folio</a>
+      <a href="folio-privacy.html">Privacy Policy</a>
+      <a href="index.html">Athmana</a>
+    </nav>
+
+    <section class="app-header" aria-label="App overview">
+      <img class="app-icon" src="images/folio/app-icon.png" alt="Folio app icon">
+      <div class="app-meta">
+        <h1>Folio</h1>
+        <p>
+          Folio is a calm, paper-style planner for your day and for the details
+          behind it: what to do, what you spent, where you're going and the
+          documents you can't lose.
+        </p>
+        <div class="detail-grid">
+          <div class="detail-card">
+            <strong>Platform</strong>
+            <span>iPhone and iPad</span>
+          </div>
+          <div class="detail-card">
+            <strong>Requires</strong>
+            <span>iOS 26 or iPadOS 26</span>
+          </div>
+          <div class="detail-card">
+            <strong>Core Features</strong>
+            <span>Tasks, habits, notes, expenses, travel and an encrypted Vault</span>
+          </div>
+          <div class="detail-card">
+            <strong>Developer</strong>
+            <span>Jose</span>
+          </div>
+          <div class="detail-card">
+            <strong>Support</strong>
+            <span>josetonyin@icloud.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-sections" aria-label="App details">
+      <div class="app-panel">
+        <h2>App Screens</h2>
+        <div class="shots-grid">
+          <article class="shot-card">
+            <img src="images/folio/01-today.webp" width="720" height="1565" loading="lazy" alt="Folio Today page on iPhone showing tasks with times and projects, and habits with streaks">
+            <h3>Today</h3>
+            <p>Tasks, habits, calendar events and notes for the day on one page.</p>
+          </article>
+          <article class="shot-card">
+            <img src="images/folio/02-agenda.webp" width="720" height="1565" loading="lazy" alt="Folio Agenda on iPhone showing a week with calendar events and tasks for each day">
+            <h3>Agenda</h3>
+            <p>Look ahead by week, by hour or by project.</p>
+          </article>
+          <article class="shot-card">
+            <img src="images/folio/03-expenses.webp" width="720" height="1565" loading="lazy" alt="Folio Expenses on iPhone showing a monthly total split by category, with expenses listed by day">
+            <h3>Expenses</h3>
+            <p>Each month by category, with receipts read on your device.</p>
+          </article>
+          <article class="shot-card">
+            <img src="images/folio/04-vault.webp" width="720" height="1565" loading="lazy" alt="Folio Vault on iPhone listing a bank account, cards, warranties and car insurance">
+            <h3>Vault</h3>
+            <p>Cards, IDs, insurance and warranties, encrypted and opened with Face ID.</p>
+          </article>
+          <article class="shot-card">
+            <img src="images/folio/05-travel.webp" width="720" height="1565" loading="lazy" alt="Folio Travel on iPhone showing a Lisbon trip with travelers, passport checks and a checklist">
+            <h3>Travel</h3>
+            <p>Travelers, bookings, documents and a checklist kept together for each trip.</p>
+          </article>
+          <article class="shot-card">
+            <img src="images/folio/06-habits.webp" width="720" height="1565" loading="lazy" alt="Folio Habits on iPhone showing progress rings, streaks and the last 7 days">
+            <h3>Habits</h3>
+            <p>Daily or weekly goals with streaks, history and reminders.</p>
+          </article>
+          <article class="shot-card">
+            <img src="images/folio/07-journal.webp" width="720" height="1565" loading="lazy" alt="Folio Journal page on iPhone">
+            <h3>Journal</h3>
+            <p>Your mood, a daily prompt and three good things.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="app-panel">
+        <h2>Feature Highlights</h2>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Plan Your Day</h3>
+            <p>See your day on one page, with subtasks, priorities, due dates and scheduled times. Folio can suggest an order for your tasks, and nothing changes until you apply it.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Agenda, Timeline And Swimlanes</h3>
+            <p>Look at your work by week, by hour or by project, next to your calendar events. You can also import your open reminders.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Notes And Journal</h3>
+            <p>Keep notes and checklists for each project, and a journal with your mood, a daily prompt and three good things.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Habits</h3>
+            <p>Set daily, weekday or times-a-week goals, then follow your streaks and history. Reminders are optional.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Receipt Scanning</h3>
+            <p>Scan a receipt and Folio reads the store, date, total and items on your device. Search covers every month.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Statement Matching</h3>
+            <p>Add a card or bank statement PDF and Folio matches its charges to your expenses, then shows what is missing.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Family Expenses</h3>
+            <p>Share expenses with people you invite, using iCloud, and keep gifts private.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Encrypted Vault</h3>
+            <p>Store passports, IDs, cards, PINs, insurance, warranties and accounts, encrypted with AES-256 and opened with Face ID or Touch ID.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Share Safely</h3>
+            <p>Mark a copy of an ID with its purpose and date, and hide most of the number before you send it.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Trips</h3>
+            <p>Keep travelers, bookings, documents and a checklist together. Bookings can be read from confirmations, boarding passes and screenshots.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Passport Check And Currency</h3>
+            <p>Compare each passport with your trip dates, and convert currencies at today's rate.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Business Cards</h3>
+            <p>Scan a business card to save it to Contacts and to your notes.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="app-panel">
+        <h2>Good To Know</h2>
+        <ul class="bullet-list">
+          <li>Vault items with an expiry date, such as passports, cards and warranties, are permanently deleted when that date passes. Change or remove the date to keep one longer.</li>
+          <li>Set a recovery passphrase. Nobody can open your Vault if you lose both its key and the passphrase.</li>
+          <li>Optional Claude features need your own Anthropic API key, and Anthropic may charge you for its use.</li>
+          <li>Scans and travel checks can be wrong. Confirm entry rules with official sources.</li>
+        </ul>
+      </div>
+
+      <div class="link-panel" id="privacy">
+        <h2>Private By Design</h2>
+        <p>
+          Folio has no ads, no analytics and no tracking. What you enter is kept
+          on your devices and, if you turn on sync, in your own iCloud account.
+          Information goes to anyone else only through features you choose to
+          use, such as family sharing or Claude. Read the full
+          <a href="folio-privacy.html">Privacy Policy</a>. The Terms of Use are
+          in the app under Settings › About.
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

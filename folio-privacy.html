@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Folio Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for Folio, the planner for iPhone, iPad and Mac.">
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: #ffffff;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin: 0 0 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    .top-nav a {
+      display: inline-block;
+      padding: 10px 14px;
+      border: 1px solid #dcdcdc;
+      border-radius: 999px;
+      color: #000000;
+      text-decoration: none;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .top-nav a.primary {
+      background: #000000;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    .version-banner {
+      margin: 0 0 20px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f5f5f5;
+      border: 1px solid #e5e5e5;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #333333;
+    }
+
+    .version-banner a {
+      color: #000000;
+      font-weight: 600;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin: 0 0 32px;
+      padding: 24px;
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      font-family: Arial, sans-serif;
+    }
+
+    .app-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      object-fit: cover;
+      flex: 0 0 auto;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .app-meta h1,
+    .app-meta p {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .app-meta h1 {
+      font-size: 32px;
+      color: #000000;
+      margin-bottom: 8px;
+    }
+
+    .app-meta p {
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 620px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0 0;
+    }
+
+    .detail-card {
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    .detail-card strong,
+    .detail-card span {
+      display: block;
+      font-family: Arial, sans-serif;
+    }
+
+    .detail-card strong {
+      font-size: 12px;
+      color: #000000;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-card span {
+      font-size: 14px;
+      color: #595959;
+      line-height: 1.5;
+    }
+
+    .preview-gif-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 24px;
+    }
+
+    .preview-gif-wrap img {
+      width: 260px;
+      border-radius: 32px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .app-sections {
+      display: grid;
+      gap: 18px;
+      margin: 0 0 36px;
+      font-family: Arial, sans-serif;
+    }
+
+    .app-panel {
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      padding: 22px;
+      background: #ffffff;
+    }
+
+    .app-panel h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.2;
+      color: #000000;
+    }
+
+    .app-panel p {
+      margin: 0;
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .feature-card {
+      border: 1px solid #e9e9e9;
+      border-radius: 14px;
+      padding: 16px;
+      background: #fafafa;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      line-height: 1.3;
+      color: #000000;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+    }
+
+    .bullet-list {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .bullet-list li {
+      margin-bottom: 6px;
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .shot-card {
+      border: 1px solid #e9e9e9;
+      border-radius: 16px;
+      padding: 12px;
+      background: #fafafa;
+    }
+
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      background: #f0f0f0;
+    }
+
+    .shot-card h3 {
+      margin: 12px 0 6px;
+      font-size: 15px;
+      line-height: 1.35;
+      color: #000000;
+    }
+
+    .shot-card p {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .link-panel {
+      border: 1px solid #e5e5e5;
+      border-radius: 18px;
+      padding: 22px;
+      background: #fafafa;
+      font-family: Arial, sans-serif;
+    }
+
+    .link-panel h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: #000000;
+    }
+
+    .link-panel p {
+      margin: 0;
+      color: #595959;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .link-panel a {
+      color: #3030f1;
+    }
+
+    @media (max-width: 640px) {
+      .top-nav {
+        flex-wrap: wrap;
+      }
+
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .policy h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      color: #000000;
+    }
+
+    .policy h2 {
+      margin: 28px 0 8px;
+      font-size: 19px;
+    }
+
+    .policy p,
+    .policy .bullet-list {
+      max-width: 680px;
+    }
+
+    .policy .bullet-list {
+      margin: 10px 0;
+    }
+
+    .policy a {
+      color: #3030f1;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="top-nav" aria-label="Page links">
+      <a href="folio.html">Folio</a>
+      <a class="primary" href="folio-privacy.html">Privacy Policy</a>
+      <a href="index.html">Athmana</a>
+    </nav>
+
+    <article class="app-sections">
+      <div class="app-panel policy">
+        <h1>Folio Privacy Policy</h1>
+        <p>Last updated December 22, 2026</p>
+        <h2>In short</h2>
+        <p>Folio has no servers of its own, no ads, no analytics and no tracking. What you enter is kept on your devices and, if iCloud sync is on, in your own iCloud account. The developer of Folio never receives it. Information goes to anyone else only through the features described here.</p>
+        <h2>What Folio keeps</h2>
+        <p>What you add: tasks, notes, journal pages, habits, expenses and receipts, bank and card statement transactions, trips and travelers, links to emails, and Vault items such as passports, cards and insurance. Statement PDFs aren't kept, only their transactions and the last four digits of the account.</p>
+        <h2>The Vault and Travel</h2>
+        <p>Vault items and Travel are encrypted with a key kept in your Keychain. An item's kind and its deletion date are stored unencrypted, so Folio can show an icon and delete expired items while the Vault is locked.</p>
+        <h2>iCloud</h2>
+        <p>If iCloud sync is on, your information syncs through your private iCloud database, and the Vault key through iCloud Keychain. Apple handles it under its own privacy policy.</p>
+        <h2>Family expenses</h2>
+        <p>If you share expenses with your family, the people you invite can see and change the shared ones: store, date, amounts, items, category, notes, payment method, the card's last four digits and the receipt. They're kept in the iCloud account of the person who started the family. Expenses marked Just me aren't shared.</p>
+        <h2>Claude (Anthropic)</h2>
+        <p>Only if you save your own Claude API key, and only when you use a feature that runs on Claude, Folio sends Anthropic what that feature needs:</p>
+        <ul class="bullet-list">
+          <li>Plan Your Day: task titles, dates, priorities, durations and project names, how much free time you have today, and how many tasks you finished in the last week.</li>
+          <li>Itemize with Claude: the receipt.</li>
+          <li>Tidy names with Claude: statement descriptions, amounts and currencies.</li>
+          <li>Travel requirements: the destination, origin, dates and purpose of the trip and, for each traveler, adult or child, nationality and types of document. Names, document numbers and birth dates are left out.</li>
+        </ul>
+        <p>Anthropic handles it under its own terms and privacy policy. Features that use Apple Intelligence run on your device.</p>
+        <h2>Gmail</h2>
+        <p>Only if you sign in with Google, Folio reads the emails you put in its own Gmail mailboxes, turns them into expenses or notes on your device, and moves them between those mailboxes. Google's permission covers your whole mailbox, but Folio opens only the emails in its own mailboxes and never sends or deletes email. The sign-in token stays in this device's Keychain. Signing out deletes it.</p>
+        <h2>Exchange rates</h2>
+        <p>The currency converter downloads rates from ExchangeRate-API or, if that's unavailable, currency-api through jsDelivr. Your amounts and trips aren't sent, but like any website, these services can see your IP address.</p>
+        <h2>AI tools on your Mac</h2>
+        <p>An AI app can use Folio only if you create a token for it in Settings. It can then read your tasks and their notes, projects and calendar events. It can add and complete tasks, or read your notes pages, only if you allow it. While a tool is connected, Folio keeps an unencrypted copy of what it may read in a private folder on your Mac. What that app does with the information is covered by its own policy. The Vault, Travel, the journal, habits and expenses are never shared this way.</p>
+        <h2>Backups and copies you share</h2>
+        <p>Backups are encrypted and saved to the folder you choose. If that folder belongs to a service such as OneDrive or Google Drive, that service stores the file. When you share a document or a copy of an ID, it goes to whoever you send it to.</p>
+        <h2>Permissions</h2>
+        <p>Folio may ask for your calendars, reminders, camera, contacts, notifications, Face ID or Touch ID and, on a Mac, access to Mail. Each is used only for the feature that asks, and you can turn it off in system settings. Folio adds contacts from business cards but doesn't read the ones you have, and never receives your face or fingerprint data.</p>
+        <h2>Keeping and deleting</h2>
+        <p>Your information stays until you delete it. Deleting something in Folio also removes it from your synced devices, but not from backups you've made. Expired Vault items are deleted automatically. Removing the app may leave information in your iCloud account, which you can delete in your iCloud storage settings.</p>
+        <h2>Changes</h2>
+        <p>If this policy changes in a way that matters, Folio shows it to you and asks again. You can read it any time in Settings › About.</p>
+        <h2>Contact</h2>
+        <p>Questions about this policy? Email <a href="mailto:josetonyin@icloud.com">josetonyin@icloud.com</a>.</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
