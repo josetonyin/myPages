@@ -314,32 +314,37 @@
     <article class="app-sections">
       <div class="app-panel policy">
         <h1>Folio Privacy Policy</h1>
-        <p>Last updated December 22, 2026</p>
+        <p>Last updated December 25, 2026</p>
         <h2>In short</h2>
         <p>Folio has no servers of its own, no ads, no analytics and no tracking. What you enter is kept on your devices and, if iCloud sync is on, in your own iCloud account. The developer of Folio never receives it. Information goes to anyone else only through the features described here.</p>
         <h2>What Folio keeps</h2>
-        <p>What you add: tasks, notes, journal pages, habits, expenses and receipts, bank and card statement transactions, trips and travelers, links to emails, and Vault items such as passports, cards and insurance. Statement PDFs aren't kept, only their transactions and the last four digits of the account.</p>
+        <p>What you add: tasks, notes, journal pages, habits, expenses and receipts, bank and card statement transactions, households you share a bill with, the names they pay under and what they paid, trips and travelers, links to emails, web pages and PDFs you bring into Artifacts, and Vault items such as passports, cards and insurance. Statement PDFs aren't kept, only their transactions, the last four digits of the account and, for checks pictured on a statement, a strip showing who the check was for.</p>
         <h2>The Vault and Travel</h2>
-        <p>Vault items and Travel are encrypted with a key kept in your Keychain. An item's kind and its deletion date are stored unencrypted, so Folio can show an icon and delete expired items while the Vault is locked.</p>
+        <p>Vault items and Travel are encrypted with a key kept in your Keychain. An item's kind and its deletion date are stored unencrypted, so Folio can show an icon and delete expired items while the Vault is locked. If you turn on payment reminders for a loan, so is the day of the month it's due.</p>
+        <h2>Artifacts</h2>
+        <p>Pages in Artifacts run on your device. They can't reach the internet, your other information in Folio, your camera or your location. What you type into one stays on that device and isn't synced or backed up. A link opens in your browser only after you agree.</p>
         <h2>iCloud</h2>
         <p>If iCloud sync is on, your information syncs through your private iCloud database, and the Vault key through iCloud Keychain. Apple handles it under its own privacy policy.</p>
         <h2>Family expenses</h2>
-        <p>If you share expenses with your family, the people you invite can see and change the shared ones: store, date, amounts, items, category, notes, payment method, the card's last four digits and the receipt. They're kept in the iCloud account of the person who started the family. Expenses marked Just me aren't shared.</p>
+        <p>If you share expenses with your family, the people you invite can see and change the shared ones: store, date, amounts, items, category, notes, payment method, the card's last four digits and the receipt. They're kept in the iCloud account of the person who started the family. Expenses marked Just me, and all tax labels, aren't shared.</p>
         <h2>Claude (Anthropic)</h2>
         <p>Only if you save your own Claude API key, and only when you use a feature that runs on Claude, Folio sends Anthropic what that feature needs:</p>
         <ul class="bullet-list">
           <li>Plan Your Day: task titles, dates, priorities, durations and project names, how much free time you have today, and how many tasks you finished in the last week.</li>
           <li>Itemize with Claude: the receipt.</li>
           <li>Tidy names with Claude: statement descriptions, amounts and currencies.</li>
+          <li>Checks pictured on a statement you add: a picture of the payee line of each, to read the name. This happens whenever you add such a statement while a key is saved.</li>
           <li>Travel requirements: the destination, origin, dates and purpose of the trip and, for each traveler, adult or child, nationality and types of document. Names, document numbers and birth dates are left out.</li>
         </ul>
         <p>Anthropic handles it under its own terms and privacy policy. Features that use Apple Intelligence run on your device.</p>
         <h2>Gmail</h2>
-        <p>Only if you sign in with Google, Folio reads the emails you put in its own Gmail mailboxes, turns them into expenses or notes on your device, and moves them between those mailboxes. Google's permission covers your whole mailbox, but Folio opens only the emails in its own mailboxes and never sends or deletes email. The sign-in token stays in this device's Keychain. Signing out deletes it.</p>
+        <p>Only if you sign in with Google, Folio reads the emails you put in its own Gmail mailboxes, turns them into expenses, card charges or notes on your device, and moves them between those mailboxes. Google's permission covers your whole mailbox, but Folio opens only the emails in its own mailboxes and never sends or deletes email. The sign-in token stays in this device's Keychain. Signing out deletes it.</p>
+        <h2>Payment reminders in your calendar</h2>
+        <p>Only if you choose a calendar for them in Settings, Folio adds the name and due date of each bill you're reminded about to it, without amounts. Loans from the Vault are left out. The calendar's provider, such as Google, and any assistant you connect to that calendar can see them, and handle them under their own policies.</p>
         <h2>Exchange rates</h2>
         <p>The currency converter downloads rates from ExchangeRate-API or, if that's unavailable, currency-api through jsDelivr. Your amounts and trips aren't sent, but like any website, these services can see your IP address.</p>
         <h2>AI tools on your Mac</h2>
-        <p>An AI app can use Folio only if you create a token for it in Settings. It can then read your tasks and their notes, projects and calendar events. It can add and complete tasks, or read your notes pages, only if you allow it. While a tool is connected, Folio keeps an unencrypted copy of what it may read in a private folder on your Mac. What that app does with the information is covered by its own policy. The Vault, Travel, the journal, habits and expenses are never shared this way.</p>
+        <p>An AI app can use Folio only if you create a token for it in Settings. It can then read your tasks and their notes, projects and calendar events. It can add and complete tasks, read your notes pages, or send pages and PDFs to Artifacts, only if you allow it. What it sends waits unencrypted in a private folder on your Mac until you decide. While a tool is connected, Folio keeps an unencrypted copy of what it may read in a private folder on your Mac. What that app does with the information is covered by its own policy. The Vault, Travel, the journal, habits, expenses and the contents of Artifacts are never shared this way.</p>
         <h2>Backups and copies you share</h2>
         <p>Backups are encrypted and saved to the folder you choose. If that folder belongs to a service such as OneDrive or Google Drive, that service stores the file. When you share a document or a copy of an ID, it goes to whoever you send it to.</p>
         <h2>Permissions</h2>
